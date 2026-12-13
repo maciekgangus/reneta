@@ -1,39 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2b2f2a"/>
-      <stop offset="1" stop-color="#161815"/>
+    <linearGradient id="bg" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#2a5a40"/>
+      <stop offset="1" stop-color="#0d1c15"/>
     </linearGradient>
-    <linearGradient id="skin" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
-      <stop offset="0" stop-color="#e3d86a"/>
-      <stop offset="0.55" stop-color="#c2b13f"/>
-      <stop offset="1" stop-color="#b5762f"/>
+    <radialGradient id="glow" cx="0.5" cy="0.58" r="0.55">
+      <stop offset="0" stop-color="#f6e27a" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#f6e27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="0.36" cy="0.26" r="0.95">
+      <stop offset="0" stop-color="#fff3a0"/>
+      <stop offset="0.38" stop-color="#f0d04a"/>
+      <stop offset="0.75" stop-color="#dc9a2e"/>
+      <stop offset="1" stop-color="#b9622a"/>
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9ccf5a"/>
-      <stop offset="1" stop-color="#5a9a3a"/>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4f9a3c"/>
+      <stop offset="1" stop-color="#b5e36a"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <!-- tło -->
-  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#bg)"/>
-
-  <!-- jabłko (reneta): pełny, lekko spłaszczony owoc -->
-  <path fill="url(#skin)"
-        d="M256 168c-30-22-78-24-112 4-40 33-48 92-28 146 20 55 62 92 100 92 16 0 26-8 40-8s24 8 40 8c38 0 80-37 100-92 20-54 12-113-28-146-34-28-82-26-112-4z"/>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#glow)"/>
+  <rect x="27" y="27" width="458" height="458" rx="113" fill="none" stroke="url(#rim)" stroke-width="6"/>
 
   <!-- ogonek -->
-  <path fill="none" stroke="#7a5230" stroke-width="16" stroke-linecap="round"
-        d="M256 172c0-28 6-52 22-74"/>
+  <path fill="none" stroke="#d9a15c" stroke-width="15" stroke-linecap="round"
+        d="M256 206c-2-34 6-62 26-86"/>
 
   <!-- liść -->
   <path fill="url(#leaf)"
-        d="M286 130c18-34 54-50 92-44-4 38-32 68-70 72-10 1-18-2-22-8-4-6-4-13 0-20z"/>
+        d="M272 168c8-48 48-80 104-76 2 54-34 92-84 94-10 0-18-6-20-18z"/>
+  <path fill="none" stroke="#2f6b2c" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"
+        d="M284 172c24-30 52-52 80-66"/>
+
+  <!-- jabłko (reneta) -->
+  <path fill="url(#skin)"
+        d="M256 198c24-24 74-36 112-12 40 26 52 78 40 130-12 54-52 106-96 110-22 2-38-10-56-10s-34 12-56 10c-44-4-84-56-96-110-12-52 0-104 40-130 38-24 88-12 112 12z"/>
+  <path fill="url(#shine)"
+        d="M150 200c26-18 60-14 84 2-40 4-78 34-92 84-10-34-10-66 8-86z"/>
 
   <!-- nuta -->
-  <g fill="#1b1d1a">
-    <path d="M238 232l92-22v120h-20v-84l-52 12v94h-20z"/>
-    <ellipse cx="226" cy="352" rx="32" ry="24" transform="rotate(-18 226 352)"/>
-    <ellipse cx="298" cy="330" rx="32" ry="24" transform="rotate(-18 298 330)"/>
+  <g fill="#12271c">
+    <path d="M236 256l96-24v106h-15v-72l-66 17v88h-15z"/>
+    <ellipse cx="220" cy="372" rx="31" ry="23" transform="rotate(-20 220 372)"/>
+    <ellipse cx="301" cy="339" rx="31" ry="23" transform="rotate(-20 301 339)"/>
   </g>
 </svg>
