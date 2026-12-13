@@ -16,7 +16,13 @@ test('sanitize uzupełnia brakujące pola wartościami domyślnymi', () => {
     autostart: true,
     ozonePlatform: 'auto',
     disableGpu: false,
-    globalShortcuts: { playPause: 'Ctrl+Alt+P', next: 'Ctrl+Alt+.', previous: 'Ctrl+Alt+,', toggleWindow: 'Ctrl+Alt+M' },
+    globalShortcuts: {
+      playPause: 'Ctrl+Alt+P',
+      next: 'Ctrl+Alt+.',
+      previous: 'Ctrl+Alt+,',
+      toggleWindow: 'Ctrl+Alt+M',
+      miniPlayer: 'Ctrl+Alt+N',
+    },
   });
 });
 
@@ -68,15 +74,15 @@ test('load tworzy brakujący plik i nie nadpisuje uszkodzonego', () => {
   }
 });
 
-test('loadState ogranicza rozmiar okna do sensownych wartości', () => {
+test('loadState ogranicza rozmiar okna i położenie mini odtwarzacza do sensownych wartości', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'reneta-test-'));
   try {
     const file = path.join(dir, 'window-state.json');
-    assert.deepEqual(config.loadState(file), { width: 1200, height: 800, maximized: false });
-    fs.writeFileSync(file, JSON.stringify({ width: 10, height: 999999, maximized: true }));
-    assert.deepEqual(config.loadState(file), { width: 1200, height: 800, maximized: true });
-    config.saveState(file, { width: 900, height: 700, maximized: false });
-    assert.deepEqual(config.loadState(file), { width: 900, height: 700, maximized: false });
+    assert.deepEqual(config.loadState(file), { width: 1200, height: 800, maximized: false, mini: null });
+    fs.writeFileSync(file, JSON.stringify({ width: 10, height: 999999, maximized: true, mini: { x: '5', y: 2 } }));
+    assert.deepEqual(config.loadState(file), { width: 1200, height: 800, maximized: true, mini: null });
+    config.saveState(file, { width: 900, height: 700, maximized: false, mini: { x: 1500, y: -20 } });
+    assert.deepEqual(config.loadState(file), { width: 900, height: 700, maximized: false, mini: { x: 1500, y: -20 } });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

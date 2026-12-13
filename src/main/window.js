@@ -4,7 +4,7 @@ const { BrowserWindow, ipcMain, nativeTheme } = require('electron');
 const { isAppleUrl } = require('./config');
 const { ICON, PRELOAD } = require('./constants');
 
-const WINDOW_ACTIONS = new Set(['minimize', 'maximize', 'close']);
+const WINDOW_ACTIONS = new Set(['mini', 'minimize', 'maximize', 'close']);
 const ERR_ABORTED = -3; // nawigacja przerwana przez kolejną, to nie błąd sieci
 const RETRY_MIN_MS = 3000;
 const RETRY_MAX_MS = 60000;
@@ -120,7 +120,7 @@ function createMainWindow({ config, state, hidden, onStateChange, shouldClose, o
 }
 
 /** Obsługa przycisków okna rysowanych przez preload (tylko okno główne bez ramki). */
-function registerWindowIpc(getMainWindow, config) {
+function registerWindowIpc(getMainWindow, config, onMini) {
   const fromMain = (event) => {
     const win = getMainWindow();
     return win && !win.isDestroyed() && event.sender === win.webContents && event.senderFrame === win.webContents.mainFrame
@@ -133,7 +133,8 @@ function registerWindowIpc(getMainWindow, config) {
   ipcMain.on('reneta:window', (event, action) => {
     const win = fromMain(event);
     if (!win || !WINDOW_ACTIONS.has(action)) return;
-    if (action === 'minimize') win.minimize();
+    if (action === 'mini') onMini();
+    else if (action === 'minimize') win.minimize();
     else if (action === 'close') win.close();
     else if (win.isMaximized()) win.unmaximize();
     else win.maximize();

@@ -24,6 +24,7 @@ const DEFAULTS = Object.freeze({
     next: 'Ctrl+Alt+.',
     previous: 'Ctrl+Alt+,',
     toggleWindow: 'Ctrl+Alt+M',
+    miniPlayer: 'Ctrl+Alt+N',
   }),
 });
 
@@ -103,7 +104,7 @@ function save(file, config) {
   }
 }
 
-/** Mały plik stanu (rozmiar okna), trzymany osobno od ręcznie edytowanego configu. */
+/** Mały plik stanu (rozmiar okna, położenie mini odtwarzacza), osobny od ręcznie edytowanego configu. */
 function loadState(file) {
   try {
     const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -113,9 +114,13 @@ function loadState(file) {
       width: size(raw.width, 480, 1200),
       height: size(raw.height, 400, 800),
       maximized: raw.maximized === true,
+      mini:
+        raw.mini && Number.isInteger(raw.mini.x) && Number.isInteger(raw.mini.y)
+          ? { x: raw.mini.x, y: raw.mini.y }
+          : null,
     };
   } catch {
-    return { width: 1200, height: 800, maximized: false };
+    return { width: 1200, height: 800, maximized: false, mini: null };
   }
 }
 

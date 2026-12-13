@@ -11,6 +11,7 @@ const { PlayerHub } = require('./player');
 const { createMpris } = require('./mpris');
 const { createTray, hasTrayHost } = require('./tray');
 const { createCssManager } = require('./css');
+const { createMiniPlayer } = require('./mini');
 const { syncAutostart } = require('./autostart');
 const { attachWindowShortcuts, registerGlobalShortcuts } = require('./shortcuts');
 const { createMainWindow, registerWindowIpc, showWindow, toggleWindow } = require('./window');
@@ -25,6 +26,7 @@ const STATE_FILE = path.join(userData, 'window-state.json');
 const CUSTOM_CSS = path.join(userData, 'custom.css');
 
 const config = configStore.load(CONFIG_FILE);
+const windowState = configStore.loadState(STATE_FILE);
 const startHidden = process.argv.includes('--hidden');
 
 let mainWindow = null;
@@ -84,20 +86,28 @@ async function start() {
   const widevineError = await installWidevine();
 
   const hub = new PlayerHub();
-  registerWindowIpc(() => mainWindow, config);
+  const saveWindowState = () => configStore.saveState(STATE_FILE, windowState);
+  registerWindowIpc(() => mainWindow, config, () => toggleMini());
 
   mainWindow = createMainWindow({
     config,
-    state: configStore.loadState(STATE_FILE),
+    state: windowState,
     hidden: startHidden,
-    onStateChange: (state) => configStore.saveState(STATE_FILE, state),
+    onStateChange: (state) => {
+      Object.assign(windowState, state);
+      saveWindowState();
+    },
     shouldClose: () => quitting || !config.closeToTray,
     onCloseRequest: async () => {
-      // Bez zasobnika schowane okno byłoby nie do odzyskania, więc wtedy kończymy.
-      if (await hasTrayHost()) mainWindow.hide();
+      // Schowane okno da się odzyskać z zasobnika albo z mini odtwarzacza.
+      // Gdy nie ma żadnego z nich, zamknięcie kończy aplikację.
+      if (mini.isOpen() || (await hasTrayHost())) mainWindow.hide();
       else quit();
     },
   });
+  // Okno główne niesie odtwarzacz, więc bez niego aplikacja nie ma po co działać
+  // (dochodzi tu przy closeToTray = false, także gdy mini odtwarzacz jest otwarty).
+  mainWindow.on('closed', () => app.quit());
   const contents = mainWindow.webContents;
 
   hub.attach(contents, fs.readFileSync(BRIDGE, 'utf8'));
@@ -115,11 +125,43 @@ async function start() {
     if (app.isPackaged) syncAutostart({ enabled, configHome, execPath: process.execPath });
   };
 
+  const mini = createMiniPlayer(hub, {
+    loadPosition: () => windowState.mini,
+    savePosition: (position) => {
+      windowState.mini = position;
+      saveWindowState();
+    },
+    onExpand: () => {
+      show();
+      mini.close();
+    },
+    onChange: async () => {
+      rebuildTray();
+      // Zamknięty mini odtwarzacz przy schowanym oknie i bez zasobnika zostawiłby
+      // aplikację bez żadnego uchwytu, więc wtedy wraca pełne okno.
+      if (mini.isOpen() || quitting || mainWindow.isDestroyed() || mainWindow.isVisible()) return;
+      if (!(await hasTrayHost())) show();
+    },
+    quit,
+  });
+  // Przełącza między pełnym oknem a mini odtwarzaczem.
+  const toggleMini = () => {
+    if (mini.isOpen()) {
+      show();
+      mini.close();
+    } else {
+      mini.open();
+      mainWindow.hide();
+    }
+  };
+
   createMpris(hub, { onRaise: show, onQuit: quit });
 
   const { rebuild: rebuildTray } = createTray(hub, {
     toggleWindow: toggle,
     isWindowVisible: () => !mainWindow.isDestroyed() && mainWindow.isVisible() && !mainWindow.isMinimized(),
+    toggleMini,
+    isMiniOpen: () => mini.isOpen(),
     reloadCss: () => css.reload(),
     openCss: () => shell.openPath(CUSTOM_CSS),
     openConfig: () => shell.openPath(CONFIG_FILE),
@@ -136,6 +178,7 @@ async function start() {
   attachWindowShortcuts(contents, {
     reloadCss: () => css.reload(),
     hideWindow: () => mainWindow.close(),
+    miniPlayer: toggleMini,
     quit,
   });
   registerGlobalShortcuts(config.globalShortcuts, {
@@ -143,6 +186,7 @@ async function start() {
     next: () => hub.command('next'),
     previous: () => hub.command('previous'),
     toggleWindow: toggle,
+    miniPlayer: toggleMini,
   });
 
   // Wpis autostartu ma sens tylko dla zainstalowanej paczki.
@@ -184,7 +228,6 @@ if (!relaunchForOzone()) {
     app.on('before-quit', () => {
       quitting = true;
     });
-    // Dochodzi tu tylko przy closeToTray = false; inaczej okno główne jest chowane, nie zamykane.
     app.on('window-all-closed', () => app.quit());
 
     app.whenReady().then(start).catch((error) => {

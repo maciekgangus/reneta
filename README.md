@@ -15,6 +15,7 @@ ale tam nie była sprawdzana.
 - **MPRIS** (`org.mpris.MediaPlayer2.reneta`): klawisze multimedialne, widżet GNOME, `playerctl`.
   Play/pauza, następny/poprzedni, przewijanie, pozycja, głośność, shuffle, repeat, okładka.
 - **Zasobnik**: zamknięcie okna chowa aplikację, muzyka gra dalej. Menu ze sterowaniem.
+- **Mini odtwarzacz**: małe okno z okładką, sterowaniem i paskiem postępu zamiast pełnego okna.
 - **Sesja Apple ID** zapisana między uruchomieniami (`~/.config/reneta`).
 - **custom.css** przeładowywany na żywo, bez przerywania muzyki.
 - **Okno bez ramki** z własnymi przyciskami; ramkę systemową włącza `"frame": true`.
@@ -27,7 +28,7 @@ Ograniczenie platformy: Widevine na Linuksie nie ma VMP, więc jakość jest tak
 
 ```bash
 scripts/build-rpm.sh
-sudo dnf install ./dist/reneta-0.1.0.x86_64.rpm
+sudo dnf install ./dist/reneta-0.2.0.x86_64.rpm
 ```
 
 Skrypt na Fedorze buduje natywnie (`sudo dnf install nodejs npm git rpm-build libxcrypt-compat`),
@@ -44,12 +45,30 @@ gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com   # po ponownym z
 
 Bez niego Reneta działa, ale zamknięcie okna kończy aplikację (schowane okno byłoby nie do odzyskania).
 
+## Mini odtwarzacz
+
+Małe okno (384 × 128) z okładką, tytułem, przyciskami poprzedni / play / następny i paskiem postępu,
+którym można przewijać. Przełączasz się na nie:
+
+- przyciskiem obok przycisków okna (pierwszy z lewej),
+- skrótem `Ctrl+Shift+M` (ten sam skrót w mini odtwarzaczu wraca do pełnego okna),
+- pozycją „Mini odtwarzacz” w menu zasobnika,
+- skrótem globalnym (domyślnie `Ctrl+Alt+N`).
+
+Pełne okno chowa się na ten czas, a muzyka gra dalej. Mini odtwarzacz można złapać w dowolnym miejscu
+i przesunąć. Spacja to play/pauza, `Ctrl+W` zamyka go, przycisk ze strzałkami wraca do pełnego okna.
+
+**Zawsze na wierzchu.** Pod X11 (`"ozonePlatform": "x11"`) mini odtwarzacz sam trzyma się nad innymi
+oknami i pamięta położenie. Wayland nie pozwala aplikacji ani przypiąć okna, ani wybrać jego miejsca,
+więc w GNOME trzeba to zrobić ręcznie: `Alt+Spacja` na mini odtwarzaczu i „Zawsze na wierzchu”.
+
 ## Skróty
 
 | Skrót | Działanie |
 |---|---|
 | `Ctrl+R`, `F5` | przeładuj stronę |
 | `Ctrl+Shift+R` | przeładuj `custom.css` |
+| `Ctrl+Shift+M` | mini odtwarzacz / pełne okno |
 | `Ctrl+W` | schowaj do zasobnika |
 | `Ctrl+Q` | zakończ |
 | `Alt+←` / `Alt+→` | wstecz / dalej |
@@ -67,6 +86,7 @@ GNOME pokaże okno zgody z propozycjami, które można tam zmienić:
 | następny | `Ctrl+Alt+.` |
 | poprzedni | `Ctrl+Alt+,` |
 | pokaż/ukryj okno | `Ctrl+Alt+M` |
+| mini odtwarzacz / pełne okno | `Ctrl+Alt+N` |
 
 Działają tylko w zainstalowanej paczce: portal rozpoznaje aplikację po pliku
 `io.github.maciekgangus.reneta.desktop`.
@@ -117,8 +137,9 @@ npm test
 
 | Ścieżka | Zawartość |
 |---|---|
-| `src/main/` | proces główny: okno, nawigacja, MPRIS, zasobnik, CSS, skróty, autostart |
-| `src/preload/` | preload: przyciski okna, wąski kanał do procesu głównego |
+| `src/main/` | proces główny: okno, mini odtwarzacz, nawigacja, MPRIS, zasobnik, CSS, skróty, autostart |
+| `src/preload/` | preload okna głównego (przyciski okna) i mini odtwarzacza |
+| `src/mini/` | strona mini odtwarzacza |
 | `src/inject/` | kod wstrzykiwany w stronę: mostek MusicKit, wbudowany CSS |
 | `assets/` | szablon `custom.css`, ikony |
 | `scripts/` | budowanie RPM, generowanie ikon |

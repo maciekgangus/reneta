@@ -45,8 +45,8 @@ function nowPlayingLabel(state) {
 
 /**
  * @param {import('./player').PlayerHub} hub
- * @param {object} actions toggleWindow, isWindowVisible, reloadCss, openCss, openConfig,
- *                         goHome, isAutostart, setAutostart, quit
+ * @param {object} actions toggleWindow, isWindowVisible, toggleMini, isMiniOpen, reloadCss,
+ *                         openCss, openConfig, goHome, isAutostart, setAutostart, quit
  */
 function createTray(hub, actions) {
   const tray = new Tray(nativeImage.createFromPath(TRAY_ICON));
@@ -58,6 +58,7 @@ function createTray(hub, actions) {
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: actions.isWindowVisible() ? 'Ukryj okno' : 'Pokaż okno', click: actions.toggleWindow },
+        { label: 'Mini odtwarzacz', type: 'checkbox', checked: actions.isMiniOpen(), click: actions.toggleMini },
         { type: 'separator' },
         { label: nowPlayingLabel(state), enabled: false },
         {

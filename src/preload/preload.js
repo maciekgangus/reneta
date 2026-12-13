@@ -11,11 +11,12 @@ contextBridge.exposeInMainWorld('renetaHost', {
 });
 
 const ICONS = {
+  mini: 'M2.5 3.5h11v9h-11zM8.5 8.5h3v2h-3z',
   minimize: 'M3 8h10',
   maximize: 'M3.5 3.5h9v9h-9z',
   close: 'M3.5 3.5l9 9M12.5 3.5l-9 9',
 };
-const LABELS = { minimize: 'Minimalizuj', maximize: 'Maksymalizuj', close: 'Zamknij' };
+const LABELS = { mini: 'Mini odtwarzacz', minimize: 'Minimalizuj', maximize: 'Maksymalizuj', close: 'Zamknij' };
 
 function button(action) {
   const element = document.createElement('button');
@@ -45,7 +46,7 @@ function mountControls() {
 
   const controls = document.createElement('div');
   controls.id = 'reneta-window-controls';
-  controls.append(button('minimize'), button('maximize'), button('close'));
+  controls.append(button('mini'), button('minimize'), button('maximize'), button('close'));
 
   const mount = () => {
     if (!dragbar.isConnected) root.append(dragbar);

@@ -7,7 +7,7 @@ const { globalShortcut } = require('electron');
  * więc nie zależą od paska menu (którego okno bez ramki nie ma).
  *
  * @param {Electron.WebContents} contents
- * @param {object} actions reloadCss, hideWindow, quit
+ * @param {object} actions reloadCss, hideWindow, miniPlayer, quit
  */
 function attachWindowShortcuts(contents, actions) {
   contents.on('before-input-event', (event, input) => {
@@ -26,6 +26,7 @@ function attachWindowShortcuts(contents, actions) {
       else if (key === '0') handler = () => contents.setZoomLevel(0);
     } else if (ctrl && input.shift) {
       if (key === 'r') handler = actions.reloadCss;
+      else if (key === 'm') handler = actions.miniPlayer;
       else if (key === 'i') handler = () => contents.toggleDevTools();
     } else if (alt) {
       if (key === 'arrowleft') handler = () => contents.navigationHistory.goBack();

@@ -1,7 +1,7 @@
 {
   "name": "reneta",
   "productName": "Reneta",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Lekki klient Apple Music dla Linuksa (wrapper na music.apple.com z Widevine)",
   "license": "UNLICENSED",
   "private": true,

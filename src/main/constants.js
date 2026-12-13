@@ -12,6 +12,8 @@ const ROOT = path.join(__dirname, '..', '..');
 module.exports = {
   APP_ID,
   PRELOAD: path.join(ROOT, 'src', 'preload', 'preload.js'),
+  MINI_PRELOAD: path.join(ROOT, 'src', 'preload', 'mini.js'),
+  MINI_PAGE: path.join(ROOT, 'src', 'mini', 'index.html'),
   BRIDGE: path.join(ROOT, 'src', 'inject', 'bridge.js'),
   CHROME_CSS: path.join(ROOT, 'src', 'inject', 'chrome.css'),
   CUSTOM_CSS_TEMPLATE: path.join(ROOT, 'assets', 'custom.default.css'),
