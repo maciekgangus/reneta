@@ -142,7 +142,20 @@ npm test
 | `src/mini/` | strona mini odtwarzacza |
 | `src/inject/` | kod wstrzykiwany w stronę: mostek MusicKit, wbudowany CSS |
 | `assets/` | szablon `custom.css`, ikony |
-| `scripts/` | budowanie RPM, generowanie ikon |
+| `scripts/` | budowanie RPM, test dymny paczki, generowanie ikon |
+| `.github/` | CI i Dependabot |
+
+### CI
+
+Każdy push uruchamia w GitHub Actions (`.github/workflows/ci.yml`):
+
+- testy jednostkowe i kontrolę składni,
+- skany: `npm audit` zależności trafiających do paczki, gitleaks (sekrety w historii), CodeQL,
+- budowę RPM w kontenerze Fedory, instalację paczki i test dymny (`scripts/smoke-test.sh`):
+  aplikacja startuje bez ekranu, zgłasza się jako odtwarzacz MPRIS i czysto kończy po SIGTERM.
+
+Zbudowany RPM jest artefaktem przebiegu. Tag `vX.Y.Z` zgodny z wersją w `package.json` publikuje
+wydanie z paczką i sumą SHA-256. Całość biegnie też raz w tygodniu, żeby wyłapać nowe podatności.
 
 Strona działa w piaskownicy z izolacją kontekstu. W aplikacji zostają tylko adresy `https://*.apple.com`,
 pozostałe linki otwiera przeglądarka systemowa.
