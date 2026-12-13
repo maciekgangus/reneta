@@ -1,0 +1,26 @@
+{
+  "name": "reneta",
+  "productName": "Reneta",
+  "version": "0.1.0",
+  "description": "Lekki klient Apple Music dla Linuksa (wrapper na music.apple.com z Widevine)",
+  "license": "UNLICENSED",
+  "private": true,
+  "author": "maciekgangus",
+  "homepage": "https://github.com/maciekgangus/reneta",
+  "main": "src/main/main.js",
+  "desktopName": "io.github.maciekgangus.reneta.desktop",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/**/*.test.js\"",
+    "icons": "scripts/gen-icons.sh",
+    "build:rpm": "scripts/build-rpm.sh"
+  },
+  "dependencies": {
+    "@jellybrick/dbus-next": "^0.11.4",
+    "@jellybrick/mpris-service": "^2.2.4"
+  },
+  "devDependencies": {
+    "electron": "github:castlabs/electron-releases#v45.5.0+wvcus",
+    "electron-builder": "^26.18.0"
+  }
+}

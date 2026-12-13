@@ -1,0 +1,4 @@
+# Środowisko do budowania paczki RPM poza Fedorą (albo bez instalowania narzędzi w systemie).
+FROM registry.fedoraproject.org/fedora:latest
+RUN dnf -y install nodejs npm git rpm-build libxcrypt-compat && dnf clean all
+WORKDIR /work
