@@ -3,7 +3,7 @@
   "productName": "Reneta",
   "version": "0.2.0",
   "description": "Lekki klient Apple Music dla Linuksa (wrapper na music.apple.com z Widevine)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "author": "maciekgangus",
   "homepage": "https://github.com/maciekgangus/reneta",
