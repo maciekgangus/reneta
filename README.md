@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icons/icon.png" width="128" height="128" alt="Logo Renety: złote jabłko z nutą">
+<img src="assets/icons/icon.png" width="128" height="128" alt="Logo Renety: zielone jabłko z nutą">
 
 # Reneta
 
@@ -9,7 +9,7 @@
 Lekki desktopowy odtwarzacz z DRM, klawiszami multimedialnymi, zasobnikiem i mini odtwarzaczem.
 
 [![CI](https://github.com/maciekgangus/reneta/actions/workflows/ci.yml/badge.svg)](https://github.com/maciekgangus/reneta/actions/workflows/ci.yml)
-[![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-e0b93b)](LICENSE)
+[![Licencja: MIT](https://img.shields.io/badge/licencja-MIT-8fcf45)](LICENSE)
 ![Platforma: Linux](https://img.shields.io/badge/platforma-Linux-2a5a40?logo=linux&logoColor=white)
 ![Fedora, GNOME, Wayland](https://img.shields.io/badge/Fedora-GNOME%20%C2%B7%20Wayland-51a2da?logo=fedora&logoColor=white)
 ![Widevine DRM](https://img.shields.io/badge/DRM-Widevine-c2622a)
