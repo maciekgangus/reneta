@@ -4,7 +4,14 @@ Desktopowy odtwarzacz Apple Music na Linuxa.
 
 > Nazwa od renety, odmiany jabłoni.
 
-**Status:** początek projektu, nie ma jeszcze kodu.
+**Status:** szkielet: okno z web playerem.
+
+## Uruchomienie
+
+```sh
+npm install
+npm start
+```
 
 ## Stack (propozycja)
 

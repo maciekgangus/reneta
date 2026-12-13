@@ -1,0 +1,13 @@
+{
+  "name": "reneta",
+  "version": "0.1.0",
+  "description": "Nieoficjalny desktopowy odtwarzacz Apple Music na Linuxa",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "github:castlabs/electron-releases#v45.5.0+wvcus"
+  }
+}
