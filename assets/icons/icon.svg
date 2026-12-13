@@ -51,8 +51,8 @@
 
   <!-- nuta -->
   <g fill="#12271c">
-    <path d="M236 256l96-24v106h-15v-72l-66 17v88h-15z"/>
-    <ellipse cx="220" cy="372" rx="31" ry="23" transform="rotate(-20 220 372)"/>
-    <ellipse cx="301" cy="339" rx="31" ry="23" transform="rotate(-20 301 339)"/>
+    <path d="M230 250h98v106h-14v-78h-70v78h-14z"/>
+    <ellipse cx="214" cy="360" rx="31" ry="23" transform="rotate(-20 214 360)"/>
+    <ellipse cx="298" cy="360" rx="31" ry="23" transform="rotate(-20 298 360)"/>
   </g>
 </svg>
