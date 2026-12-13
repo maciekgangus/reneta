@@ -1,0 +1,60 @@
+/*
+ * custom.css — Twoje style dla Apple Music w Renecie.
+ *
+ * Plik leży w ~/.config/reneta/custom.css. Zapis od razu zmienia wygląd
+ * działającej aplikacji (bez przeładowania strony, muzyka gra dalej).
+ * Ręczne przeładowanie: Ctrl+Shift+R albo menu ikony w zasobniku.
+ *
+ * Jak znaleźć selektor: Ctrl+Shift+I otwiera narzędzia deweloperskie.
+ * Najtrwalsze są atrybuty data-testid; klasy typu "svelte-1ab2c3" zmieniają się
+ * przy każdej aktualizacji strony przez Apple, więc ich nie używaj.
+ *
+ * Część interfejsu (np. wnętrze paska odtwarzacza) siedzi w shadow DOM
+ * i zwykłe selektory tam nie sięgają.
+ */
+
+/* ---------- Banery i promocje ---------- */
+
+/* Pasek "Explore 100 million songs" z przyciskiem wypróbowania subskrypcji */
+[data-testid='upsell-banner'],
+/* Pasek "Choose another country" z wyborem regionu */
+[data-testid='banner-container'],
+/* Przycisk "Open in Music" w panelu bocznym */
+[data-testid='native-cta'],
+.navigation__native-cta {
+  display: none !important;
+}
+
+/* ---------- Przykłady (odkomentuj, co chcesz) ---------- */
+
+/* Ukryj stopkę z linkami prawnymi i wyborem języka
+[data-testid='footer'] {
+  display: none !important;
+}
+*/
+
+/* Ukryj pozycję Radio w panelu bocznym
+[data-testid='navigation'] a[href$='/radio'] {
+  display: none !important;
+}
+*/
+
+/* Przyciski okna Renety: położenie, rozmiar, kolory
+:root {
+  --reneta-controls-top: 10px;
+  --reneta-controls-right: 22px;
+  --reneta-button-size: 26px;
+  --reneta-controls-bg: rgb(30 30 30 / 70%);
+  --reneta-controls-fg: #fff;
+  --reneta-close-hover: #e5484d;
+  --reneta-dragbar-height: 24px;
+}
+*/
+
+/* Przyciski okna po lewej stronie
+#reneta-window-controls {
+  right: auto;
+  left: 12px;
+  flex-direction: row-reverse;
+}
+*/

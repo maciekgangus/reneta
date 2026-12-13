@@ -1,0 +1,86 @@
+/*
+ * Wbudowany arkusz Renety: obszar przeciągania okna i przyciski okna.
+ * Wstrzykiwany przed custom.css, więc wszystko tutaj da się tam nadpisać.
+ * Klasa .reneta-frameless jest na <html> tylko w oknie bez ramki systemowej.
+ */
+
+:root {
+  --reneta-dragbar-height: 24px;
+  --reneta-controls-top: 10px;
+  --reneta-controls-right: 22px;
+  --reneta-button-size: 26px;
+  --reneta-controls-bg: color-mix(in srgb, Canvas 72%, transparent);
+  --reneta-controls-fg: CanvasText;
+  --reneta-controls-hover: color-mix(in srgb, CanvasText 14%, transparent);
+  --reneta-close-hover: #e5484d;
+}
+
+/* Wąski pasek u góry okna, za który można je złapać. */
+#reneta-dragbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--reneta-dragbar-height);
+  z-index: 2147483646;
+  -webkit-app-region: drag;
+}
+
+/* Nagłówek panelu bocznego (logo) też przesuwa okno. */
+.reneta-frameless [data-testid='navigation'] .navigation__header {
+  -webkit-app-region: drag;
+}
+.reneta-frameless [data-testid='navigation'] .navigation__header :is(a, button, input, [role='button']) {
+  -webkit-app-region: no-drag;
+}
+
+#reneta-window-controls {
+  position: fixed;
+  top: var(--reneta-controls-top);
+  right: var(--reneta-controls-right);
+  z-index: 2147483647;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  color: var(--reneta-controls-fg);
+  background: var(--reneta-controls-bg);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 0 0 1px color-mix(in srgb, CanvasText 10%, transparent);
+  color-scheme: light dark;
+  -webkit-app-region: no-drag;
+}
+
+.reneta-window-button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--reneta-button-size);
+  height: var(--reneta-button-size);
+  border-radius: 50%;
+  cursor: default;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.reneta-window-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.reneta-window-button:hover {
+  background: var(--reneta-controls-hover);
+}
+
+.reneta-window-button:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 1px;
+}
+
+.reneta-window-button--close:hover {
+  background: var(--reneta-close-hover);
+  color: #fff;
+}

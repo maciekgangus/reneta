@@ -1,0 +1,47 @@
+# Konfiguracja paczki. Budowanie: scripts/build-rpm.sh
+appId: io.github.maciekgangus.reneta
+productName: Reneta
+
+# Castlabs Electron (z Widevine) zamiast pobieranego domyślnie zwykłego Electrona.
+electronDist: node_modules/electron/dist
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**
+  - assets/**
+  - package.json
+
+asar: true
+# Zależności są czysto javascriptowe, nie ma czego przebudowywać pod Electrona.
+npmRebuild: false
+
+linux:
+  target:
+    - rpm
+  executableName: reneta
+  # Plik .desktop dostaje nazwę z pola desktopName w package.json
+  # (io.github.maciekgangus.reneta.desktop). GNOME wymaga, żeby zgadzała się
+  # z identyfikatorem okna, inaczej portal odrzuca skróty globalne.
+  syncDesktopName: true
+  icon: build/icons
+  category: AudioVideo;Audio;Player
+  # Pole wymagane przez narzędzie pakujące; adres to publiczny alias GitHuba.
+  maintainer: maciekgangus <maciekgangus@users.noreply.github.com>
+  vendor: maciekgangus
+  synopsis: Klient Apple Music dla Linuksa
+  # Trafia też do pola Comment w pliku .desktop.
+  description: Nieoficjalny klient Apple Music z MPRIS, zasobnikiem i własnym CSS
+  desktop:
+    entry:
+      Name: Reneta
+      GenericName: Odtwarzacz muzyki
+      Keywords: music;muzyka;apple;player;odtwarzacz;
+
+rpm:
+  fpm:
+    # Bez tego rozszerzenia GNOME nie pokaże ikony w zasobniku.
+    - --rpm-tag
+    - "Recommends: gnome-shell-extension-appindicator"

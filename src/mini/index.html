@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src https:; style-src 'self'; script-src 'self'"
+    />
+    <title>Reneta – mini odtwarzacz</title>
+    <link rel="stylesheet" href="mini.css" />
+  </head>
+  <body>
+    <img id="backdrop" alt="" aria-hidden="true" hidden />
+
+    <div id="art">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 17.5a2.5 2.5 0 1 1-1.5-2.29V6l10-2v10.5a2.5 2.5 0 1 1-1.5-2.29V7.33l-7 1.4z" />
+      </svg>
+      <img id="cover" alt="" hidden />
+    </div>
+
+    <main>
+      <div id="meta">
+        <div id="title">Nic nie gra</div>
+        <div id="subtitle">Wybierz muzykę w pełnym oknie</div>
+      </div>
+
+      <div id="transport">
+        <button type="button" id="previous" title="Poprzedni" aria-label="Poprzedni" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5v14l-9-7zM22 5v14l-9-7z" /></svg>
+        </button>
+        <button type="button" id="play" title="Odtwarzaj" aria-label="Odtwarzaj" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="icon-play" d="M7 4.5v15l12.5-7.5z" />
+            <path class="icon-pause" d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" />
+          </svg>
+        </button>
+        <button type="button" id="next" title="Następny" aria-label="Następny" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5v14l9-7zM2 5v14l9-7z" /></svg>
+        </button>
+      </div>
+
+      <div id="timeline">
+        <span id="elapsed">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Pozycja w utworze" disabled />
+        <span id="remaining"></span>
+      </div>
+    </main>
+
+    <div id="window-buttons">
+      <button type="button" id="expand" title="Pełne okno (Ctrl+Shift+M)" aria-label="Pełne okno">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5l-5 5M6.5 13.5h-4v-4M2.5 13.5l5-5" /></svg>
+      </button>
+      <button type="button" id="close" title="Zamknij mini odtwarzacz (Ctrl+W)" aria-label="Zamknij mini odtwarzacz">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /></svg>
+      </button>
+    </div>
+
+    <script src="mini.js"></script>
+  </body>
+</html>

@@ -1,0 +1,270 @@
+/* Mini odtwarzacz. Kolory systemowe, więc okno idzie za jasnym lub ciemnym motywem. */
+
+:root {
+  color-scheme: light dark;
+  --fg: CanvasText;
+  --muted: color-mix(in srgb, CanvasText 64%, transparent);
+  --hover: color-mix(in srgb, CanvasText 13%, transparent);
+  --track: color-mix(in srgb, CanvasText 20%, transparent);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* Całe okno da się złapać i przesunąć; wyjątkiem są przyciski i suwak. */
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  font: 13px/1.3 system-ui, sans-serif;
+  color: var(--fg);
+  background: Canvas;
+  cursor: default;
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+button,
+input {
+  -webkit-app-region: no-drag;
+}
+
+/* Rozmyta okładka jako tło, przygaszona kolorem motywu, żeby tekst był czytelny. */
+#backdrop {
+  position: absolute;
+  inset: -48px;
+  width: calc(100% + 96px);
+  height: calc(100% + 96px);
+  object-fit: cover;
+  filter: blur(36px) saturate(1.6);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+#art,
+main,
+#window-buttons {
+  z-index: 1;
+}
+
+#art {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--track);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.22);
+}
+
+#art svg {
+  width: 44px;
+  height: 44px;
+  fill: var(--muted);
+}
+
+#cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Miejsce z prawej na przyciski okna. */
+#meta {
+  padding-right: 52px;
+}
+
+#title,
+#subtitle {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#subtitle {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+button {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  -webkit-app-region: no-drag;
+  transition: background-color 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+button:disabled {
+  opacity: 0.35;
+}
+
+button:focus-visible,
+#seek:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 1px;
+}
+
+#transport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -6px;
+}
+
+#transport button {
+  width: 32px;
+  height: 32px;
+}
+
+#transport svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+#transport #play {
+  width: 36px;
+  height: 36px;
+}
+
+#play svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-pause,
+.is-playing .icon-play {
+  display: none;
+}
+
+.is-playing .icon-pause {
+  display: inline;
+}
+
+#timeline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+#elapsed,
+#remaining {
+  flex: none;
+  min-width: 30px;
+}
+
+#remaining {
+  text-align: right;
+}
+
+#seek {
+  --fill: 0%;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+
+#seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--fg) var(--fill), var(--track) var(--fill));
+}
+
+#seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--fg);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+#seek:not(:disabled):is(:hover, :focus-visible)::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+#seek:disabled {
+  opacity: 0.4;
+}
+
+#window-buttons {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+  color: var(--muted);
+}
+
+#window-buttons button {
+  width: 24px;
+  height: 24px;
+}
+
+#window-buttons button:hover {
+  color: var(--fg);
+}
+
+#window-buttons svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#window-buttons #close:hover {
+  background: #e5484d;
+  color: #fff;
+}
